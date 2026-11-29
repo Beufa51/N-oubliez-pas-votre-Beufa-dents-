@@ -357,3 +357,5 @@ Pas de publication sur le Play Store.
 - [x] Microbes moins vite éliminés (surtout en électrique) : 5 tirs pour éclater (8 pour le chef), un tir toutes
   les 0,3 s, 5 au départ, et pendant le brossage un nouveau toutes les 1,5 s (0,7 s s'il en reste moins de 3) :
   on a toujours quelques microbes à voir et à viser.
+- [x] Un peu moins de microbes au brossage : 3 au départ, un nouveau toutes les 2,6 s (1 s s'il en reste moins de 2),
+  8 au maximum ; toujours 5 tirs pour en éclater un.
