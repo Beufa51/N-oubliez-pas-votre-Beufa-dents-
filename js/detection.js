@@ -219,10 +219,11 @@
     },
     /* mains sur une image : [{ x, y, taille }] en fraction de l'image (x, y = centre de la main ;
        taille = poignet -> milieu de la main, en fraction de la HAUTEUR : dépend peu de l'orientation) */
-    mains(source) {
+    mains(source, points) {
       if (!mainsModele) return [];
       try {
         const r = mainsModele.detect(source), W = source.width || source.videoWidth, H = source.height || source.videoHeight;
+        if (points) return (r.landmarks || []).map(l => l.map(p => ({ x: p.x, y: p.y })));   // les 21 points de chaque main
         return (r.landmarks || []).map(l => ({
           x: l.reduce((a, p) => a + p.x, 0) / l.length, y: l.reduce((a, p) => a + p.y, 0) / l.length,
           taille: Math.hypot((l[0].x - l[9].x) * W, (l[0].y - l[9].y) * H) / H
