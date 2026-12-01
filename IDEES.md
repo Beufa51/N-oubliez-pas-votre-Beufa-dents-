@@ -359,3 +359,4 @@ Pas de publication sur le Play Store.
   on a toujours quelques microbes à voir et à viser.
 - [x] Un peu moins de microbes au brossage : 3 au départ, un nouveau toutes les 2,6 s (1 s s'il en reste moins de 2),
   8 au maximum ; toujours 5 tirs pour en éclater un.
+- [x] Choix 2 / 4 photos remis (2 par défaut).
