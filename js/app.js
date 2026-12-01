@@ -527,11 +527,15 @@
     const b = e.target.closest(".option"); if (!b) return;
     choisir($("#choix-brosse"), b); typeBrosse = b.dataset.brosse; retenir({ brosse: typeBrosse });
   });
-  // le mode Beufa dents a toujours besoin de la caméra (2 photos par séance : une pendant, une à la fin)
+  $("#choix-photos").addEventListener("click", e => {
+    const b = e.target.closest(".option"); if (!b) return;
+    choisir($("#choix-photos"), b); nbPhotos = Number(b.dataset.photos); retenir({ photos: nbPhotos });
+  });
+  // le mode Beufa dents a toujours besoin de la caméra : la rubrique Caméra laisse place au nombre de photos (2 par défaut)
   let cameraChoisie = false;
   function majModeCamera() {
     const beufa = mode === "beufa";
-    $("#bloc-camera").hidden = beufa;
+    $("#bloc-camera").hidden = beufa; $("#bloc-photos").hidden = !beufa;
     cameraVoulue = beufa || cameraChoisie;
     $("#bloc-brosse").hidden = !(DETECTION_BROSSAGE && cameraVoulue);   // « Ma brosse » ne sert qu'à la détection
   }
@@ -541,12 +545,14 @@
     mode = r.mode === "beufa" ? "beufa" : "classique";
     duree = r.duree === 60 ? 60 : 120;
     cameraChoisie = !!r.camera;
+    nbPhotos = r.photos === 4 ? 4 : 2;
     typeBrosse = r.brosse === "electrique" ? "electrique" : "manuelle";
     decor = r.decor && r.decor !== "plateau" ? r.decor : DECOR_DEFAUT; appliquerDecor();
     choisir($("#choix-brosse"), $(`#choix-brosse [data-brosse="${typeBrosse}"]`));
     choisir($("#choix-mode"), $(`#choix-mode [data-mode="${mode}"]`));
     choisir($("#choix-duree"), $(`#choix-duree [data-duree="${duree}"]`));
     choisir($("#choix-camera"), $(`#choix-camera [data-camera="${cameraChoisie ? 1 : 0}"]`));
+    choisir($("#choix-photos"), $(`#choix-photos [data-photos="${nbPhotos}"]`));
     majModeCamera();
   }
 
