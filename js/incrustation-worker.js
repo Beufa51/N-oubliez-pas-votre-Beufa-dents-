@@ -58,7 +58,7 @@ function detourerPhoto(bmp, ts, id) {
   const mk = ms[0], w = mk.width, h = mk.height, d = mk.getAsFloat32Array(), alpha = new Uint8ClampedArray(w * h);
   // photo : seuil plus souple qu'en direct, pour ne pas perdre les bras et les mains
   for (let i = 0; i < w * h; i++) {
-    const a = (d[i] - .32) / (.68 - .32);
+    const a = (d[i] - .25) / (.6 - .25);
     alpha[i] = a <= 0 ? 0 : a >= 1 ? 255 : a * 255;
   }
   if (res.close) res.close();

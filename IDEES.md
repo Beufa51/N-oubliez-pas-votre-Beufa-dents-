@@ -366,3 +366,6 @@ Pas de publication sur le Play Store.
   décembre Noël ; 30-31 objets par mois (js/jeu.js, MOIS), Beufa dans une de ses poses + chapeau + déco, couleurs du mois.
   L'album est un calendrier par mois (gagnée / « Raté » / « À venir », aujourd'hui entouré) ; le compteur de
   l'accueil montre les cartes du mois en cours.
+- [x] Photos détourées : les mains ne deviennent plus transparentes. Les points des mains (Hand Landmarker, déjà
+  chargé pour les photos) servent à remettre la paume et chaque doigt bien opaques dans le masque ; seuil du
+  détourage photo un peu plus souple (0,25-0,6).

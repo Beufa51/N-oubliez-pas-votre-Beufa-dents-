@@ -1636,11 +1636,15 @@
     x.translate(c.width, 0); x.scale(-1, 1);
     x.drawImage(v, 0, 0, c.width, c.height);
     // visage (taille) et main la plus proche du créateur (contact), mesurés une fois sur la photo
-    const mains = poseActuelle.main ? DET.mains(c).filter(m => m.y < .95) : [];
+    const doigts = DET.mains(c, true);   // points des mains : pour qu'elles restent bien nettes sur la photo détourée
+    const mains = poseActuelle.main ? doigts.map(l => {
+      const x = l.reduce((a, p) => a + p.x, 0) / l.length, y = l.reduce((a, p) => a + p.y, 0) / l.length;
+      return { x, y, taille: Math.hypot((l[0].x - l[9].x) * c.width, (l[0].y - l[9].y) * c.height) / c.height };
+    }).filter(m => m.y < .95) : [];
     const main = mains.sort((a, b) => poseActuelle.cote === "droite" ? b.x - a.x : a.x - b.x)[0] || null;
     // détourage de l'utilisateur pour le mettre dans le décor (en arrière-plan, prêt avant la révélation)
     const masqueP = decorActuel() ? INC.masquePhoto(c) : null;
-    photos.push({ pose: poseActuelle, img: c, bulle: hasard(ton().bulles), visage: DET.visage(c), main, masqueP });
+    photos.push({ pose: poseActuelle, img: c, bulle: hasard(ton().bulles), visage: DET.visage(c), main, masqueP, doigts });
     // aperçu façon polaroïd + réaction de Beufa
     elApercu.src = c.toDataURL("image/jpeg", .6); elApercu.hidden = false;
     elBulle.textContent = hasard(ton().reactions);
@@ -1773,6 +1777,23 @@
     return v;
   }
 
+  /* le détourage rate parfois les doigts (ils deviennent transparents) : on les remet bien opaques dans le masque,
+     en dessinant chaque doigt et la paume à partir des points de la main */
+  const OS_MAIN = [[0, 1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
+  function boucherMains(g, mains, w, h) {
+    if (!mains || !mains.length) return;
+    g.save(); g.globalCompositeOperation = "source-over"; g.fillStyle = g.strokeStyle = "#fff"; g.lineCap = g.lineJoin = "round";
+    for (const l of mains) {
+      const P = i => [l[i].x * w, l[i].y * h], taille = Math.hypot(P(0)[0] - P(9)[0], P(0)[1] - P(9)[1]);
+      if (!(taille > 2)) continue;
+      g.beginPath(); [0, 1, 5, 9, 13, 17].forEach((i, k) => { const [x, y] = P(i); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+      g.lineWidth = taille * .3; g.fill(); g.stroke();
+      g.lineWidth = taille * .24;
+      for (const os of OS_MAIN) { g.beginPath(); os.forEach((i, k) => { const [x, y] = P(i); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+      g.lineWidth = taille * .3; g.beginPath(); g.moveTo(...P(0)); g.lineTo(...P(1)); g.lineTo(...P(5)); g.stroke();
+    }
+    g.restore();
+  }
   async function preparerPhotos() {
     const d = decorActuel(), fond = d ? await imageDecor(d) : null, teinte = fond ? teinteDe(fond) : null;
     for (const ph of photos) {
@@ -1791,6 +1812,7 @@
         const gm = mc.getContext("2d"), id = gm.createImageData(m.w, m.h);
         for (let i = 0; i < m.w * m.h; i++) { id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = 255; id.data[i * 4 + 3] = m.alpha[i]; }
         gm.putImageData(id, 0, 0);
+        boucherMains(gm, ph.doigts, m.w, m.h);
         gu.globalCompositeOperation = "destination-in"; gu.imageSmoothingQuality = "high"; gu.drawImage(mc, 0, 0, W, H);
         teinter(gu, W, H, teinte, .1);
         if (ph.pose.createur) u = decalerUtilisateur(ph, u, m, W, H);   // de la place pour Beufa à droite
