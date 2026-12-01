@@ -360,3 +360,9 @@ Pas de publication sur le Play Store.
 - [x] Un peu moins de microbes au brossage : 3 au départ, un nouveau toutes les 2,6 s (1 s s'il en reste moins de 2),
   8 au maximum ; toujours 5 tirs pour en éclater un.
 - [x] Choix 2 / 4 photos remis (2 par défaut).
+- [x] **Cartes du jour, un thème par mois** (remplacent les 21 cartes au hasard et les cartes rares) : le 1er décembre
+  on gagne la carte du 1er décembre, etc. Thèmes : janvier Nouvel An, février ski, mars printemps, avril Pâques,
+  mai jardin, juin plage, juillet vacances, août camping, septembre rentrée, octobre Halloween, novembre automne,
+  décembre Noël ; 30-31 objets par mois (js/jeu.js, MOIS), Beufa dans une de ses poses + chapeau + déco, couleurs du mois.
+  L'album est un calendrier par mois (gagnée / « Raté » / « À venir », aujourd'hui entouré) ; le compteur de
+  l'accueil montre les cartes du mois en cours.

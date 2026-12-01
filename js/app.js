@@ -2088,7 +2088,7 @@
     $("#fin-mascotte").hidden = !!res;
     const st = $("#fin-stats"); st.innerHTML = "";
     if (!res) return;
-    $("#fin-carte-titre").textContent = res.nouvelle ? (carteSession.rare ? "Carte RARE\u00a0!" : "Nouvelle carte\u00a0!") : `Encore elle\u00a0! (×${res.exemplaires})`;
+    $("#fin-carte-titre").textContent = res.nouvelle ? `Carte du ${carteSession.date}\u00a0!` : `Encore elle\u00a0! (×${res.exemplaires})`;
     const c = JEU.carteEl(carteSession); c.classList.add("retourne"); boite.appendChild(c);
     [`🦠 ${microbes} ${ton().microbes}`, `🔥 ${res.serie} jour${res.serie > 1 ? "s" : ""} d'affilée`]
       .concat(res.deuxFois ? ["☀️🌙 Matin et soir !"] : [])
@@ -2135,8 +2135,8 @@
     $("#serie").classList.toggle("eteinte", s === 0);
     $("#m-matin").classList.toggle("fait", !!auj.matin);
     $("#m-soir").classList.toggle("fait", !!auj.soir);
-    const n = JEU.CARTES.filter(c => j.cartes[c.id]).length;
-    $("#album-compte").textContent = `${n}/${JEU.CARTES.length}`;
+    const d = new Date(), mois = JEU.cartesDuMois(d.getFullYear(), d.getMonth());
+    $("#album-compte").textContent = `${mois.filter(c => j.cartes[c.id]).length}/${mois.length}`;
   }
   function ouvrirAlbum() {
     const j = JEU.lire();
@@ -2153,12 +2153,23 @@
       c.title = d.toLocaleDateString("fr-FR");
       cal.appendChild(c);
     }
+    // un calendrier de cartes par mois : le mois en cours, puis les mois passés où on a gagné des cartes
     const g = $("#album-grille"); g.innerHTML = "";
-    JEU.CARTES.forEach(c => {
-      const n = j.cartes[c.id] || 0;
-      const k = JEU.carteEl(c, { cachee: !n, compte: n });
-      if (!n && c.rare) k.querySelector(".carte-nom").textContent = "7 jours d'affilée";
-      g.appendChild(k);
+    const auj = new Date(), cleAuj = JEU.cleJour(auj), vus = new Set(Object.keys(j.cartes).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).map(k => k.slice(0, 7)));
+    vus.add(cleAuj.slice(0, 7));
+    [...vus].sort().reverse().forEach(am => {
+      const a = +am.slice(0, 4), m = +am.slice(5) - 1, cartes = JEU.cartesDuMois(a, m), t = JEU.themeDuMois(m);
+      const n = cartes.filter(c => j.cartes[c.id]).length;
+      const h = document.createElement("h2"); h.className = "album-mois";
+      h.innerHTML = `<span>${t.nom[0].toUpperCase() + t.nom.slice(1)} ${a} · ${t.theme}</span><b>${n}/${cartes.length}</b>`;
+      const grille = document.createElement("div"); grille.className = "album-grille";
+      cartes.forEach(c => {
+        const nb = j.cartes[c.id] || 0, k = JEU.carteEl(c, { cachee: !nb, compte: nb });
+        if (!nb) k.querySelector(".carte-nom").textContent = c.id > cleAuj ? "À venir" : c.id === cleAuj ? "Aujourd'hui" : "Raté";
+        if (c.id === cleAuj) k.classList.add("auj");
+        grille.appendChild(k);
+      });
+      g.append(h, grille);
     });
     montrer("album"); ecrans.album.scrollTop = 0;
   }

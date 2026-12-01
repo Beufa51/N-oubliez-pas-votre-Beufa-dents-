@@ -3,33 +3,48 @@
 (() => {
   "use strict";
 
-  /* ---------- les cartes à collectionner ----------
-     Beufa + un chapeau (sur la tête de la brosse) + un objet + un fond.
-     Les cartes rares se gagnent tous les 7 jours d'affilée. */
-  const CARTES = [
-    { id: "magicien",   nom: "Beufa dents Magicien",        pose: "pointe-du-doigt", chapeau: "🎩", objet: "🪄", deco: "✨", c1: "#7c4dff", c2: "#d1b3ff" },
-    { id: "roi",        nom: "Roi Beufa dents",             pose: "mains-hanches",   chapeau: "👑", objet: "💎", deco: "✨", c1: "#f5a623", c2: "#ffe39a" },
-    { id: "pirate",     nom: "Beufa dents le Pirate",       pose: "pointe-du-doigt", chapeau: "🏴‍☠️", objet: "🦜", deco: "🌊", c1: "#1e6091", c2: "#8fd3ff" },
-    { id: "astronaute", nom: "Beufa dents Astronaute",      pose: "main-levee",      chapeau: "",   objet: "🚀", deco: "🪐", c1: "#1b1f5e", c2: "#5b6cff" },
-    { id: "rockstar",   nom: "Beufa dents Rockstar",        pose: "main-levee",      chapeau: "🕶️", objet: "🎸", deco: "⚡", c1: "#e0457a", c2: "#ffb0c8" },
-    { id: "foot",       nom: "Beufa dents Footballeur",     pose: "pouce",           chapeau: "🧢", objet: "⚽", deco: "🏆", c1: "#2e9d4f", c2: "#a6eab8" },
-    { id: "dino",       nom: "Beufa dents et le Dino",      pose: "pensif",          chapeau: "",   objet: "🦖", deco: "🌋", c1: "#5a8f29", c2: "#cdeb8b" },
-    { id: "licorne",    nom: "Beufa dents Licorne",         pose: "coeur",           chapeau: "🦄", objet: "🌈", deco: "💖", c1: "#ff7aa2", c2: "#c9b6ff" },
-    { id: "cuisinier",  nom: "Chef Beufa dents",            pose: "mains-hanches",   chapeau: "",   objet: "🍕", deco: "🧁", c1: "#ff8c42", c2: "#ffd6a5" },
-    { id: "pompier",    nom: "Beufa dents Pompier",         pose: "bras-croises",    chapeau: "⛑️", objet: "🚒", deco: "💧", c1: "#d62828", c2: "#ff9b9b" },
-    { id: "plongeur",   nom: "Beufa dents Plongeur",        pose: "main-levee",      chapeau: "🤿", objet: "🐠", deco: "🐙", c1: "#0077b6", c2: "#90e0ef" },
-    { id: "heros",      nom: "Super Beufa dents",           pose: "mains-hanches",   chapeau: "",   objet: "⚡", deco: "💥", c1: "#e63946", c2: "#ffd166" },
-    { id: "explorateur",nom: "Beufa dents Explorateur",     pose: "pointe-du-doigt", chapeau: "👒", objet: "🧭", deco: "🗺️", c1: "#8d6e3f", c2: "#e9d5a7" },
-    { id: "savant",     nom: "Professeur Beufa dents",      pose: "pensif",          chapeau: "🎓", objet: "📚", deco: "💡", c1: "#3a506b", c2: "#b8c7da" },
-    { id: "musicien",   nom: "Beufa dents Musicien",        pose: "coeur",           chapeau: "",   objet: "🎺", deco: "🎵", c1: "#9d4edd", c2: "#e0aaff" },
-    { id: "dragon",     nom: "Dompteur de Dragon",    pose: "bras-croises",    chapeau: "",   objet: "🐉", deco: "🔥", c1: "#bc3908", c2: "#ffb703" },
-    { id: "neige",      nom: "Beufa dents des Neiges",      pose: "pouce",           chapeau: "🎅", objet: "⛄", deco: "❄️", c1: "#48cae4", c2: "#e0fbfc" },
-    { id: "jardinier",  nom: "Beufa dents Jardinier",       pose: "coeur",           chapeau: "",   objet: "🌻", deco: "🐝", c1: "#4f772d", c2: "#d8f3a6" },
-    // rares : 7 jours d'affilée
-    { id: "or",         nom: "Beufa dents d'Or",            pose: "pouce",           chapeau: "👑", objet: "🏆", deco: "🌟", c1: "#b8860b", c2: "#fff1a8", rare: true },
-    { id: "arcenciel",  nom: "Beufa dents Arc-en-ciel",     pose: "main-levee",      chapeau: "🌈", objet: "🦄", deco: "⭐", c1: "#ff5c8a", c2: "#7bdff2", rare: true },
-    { id: "galaxie",    nom: "Beufa dents Galactique",      pose: "mains-hanches",   chapeau: "🪐", objet: "🌠", deco: "✨", c1: "#240046", c2: "#9d4edd", rare: true }
+  /* ---------- les cartes du jour : une par jour, avec un thème par mois ----------
+     Beufa dents (une de ses poses) + un objet du thème + un chapeau + une déco, sur les couleurs du mois.
+     Le 1er décembre on gagne la carte du 1er décembre, etc. ; l'album montre chaque mois comme un calendrier. */
+  const MOIS = [
+    { nom: "janvier", theme: "Nouvel An", c: [["#1d3557", "#a8dadc"], ["#3a0ca3", "#f0c3ff"]], chapeaux: ["🎩", "", "👑", ""], decos: ["🎆", "✨", "🎇", "🥂"],
+      objets: "🎉 La fête|🎆 Le feu d'artifice|🥳 Bonne année|🎊 Les cotillons|⏰ Minuit pile|🍾 Le champagne des grands|🥤 Le cocktail des petits|🎈 Les ballons|👑 La galette des rois|🎁 Les étrennes|📅 Le nouveau calendrier|📝 Les bonnes résolutions|🎶 La chanson du Nouvel An|🕺 La danse|🪩 La boule disco|🎺 La trompette|🥁 Le tambour|🌟 L'étoile du 1er janvier|⛄ Le bonhomme de neige|🧣 L'écharpe|🧤 Les gants|❄️ Le flocon|☕ Le chocolat chaud|🍊 La clémentine|📸 La photo de famille|🎲 Le jeu de société|🧩 Le puzzle|💌 La carte de vœux|🌙 La nuit étoilée|🐉 Le dragon du Nouvel An chinois|🧧 L'enveloppe rouge" },
+    { nom: "février", theme: "Ski", c: [["#0077b6", "#caf0f8"], ["#48cae4", "#ffffff"]], chapeaux: ["", "⛑️", "🧢", ""], decos: ["❄️", "🏔️", "🌨️", "⛷️"],
+      objets: "⛷️ Le skieur|🏂 Le snowboard|🎿 Les skis|🛷 La luge|⛸️ Les patins|🏔️ La montagne|🚡 Le téléphérique|🚠 Le télésiège|⛄ Le bonhomme de neige|❄️ Le flocon|🧤 Les gants|🧣 L'écharpe|🥽 Le masque de ski|🏅 La médaille|🏆 La coupe|🧀 La raclette|🫕 La fondue|☕ Le chocolat chaud|🥞 Les crêpes de la Chandeleur|💘 La Saint-Valentin|🎭 Le carnaval|🐧 Le pingouin|🦌 Le cerf|🐻‍❄️ L'ours polaire|🦊 Le renard des neiges|🌨️ La tempête de neige|🏠 Le chalet|🔥 Le feu de cheminée|🗻 Le sommet|🌄 Le lever de soleil" },
+    { nom: "mars", theme: "Printemps", c: [["#2d6a4f", "#d8f3dc"], ["#52b788", "#fff3b0"]], chapeaux: ["👒", "", "🧢", ""], decos: ["🌸", "🌱", "🦋", "🌼"],
+      objets: "🌷 La tulipe|🌼 La marguerite|🌸 Le cerisier en fleur|🌱 La pousse|🦋 Le papillon|🐝 L'abeille|🐞 La coccinelle|🐌 L'escargot|🐛 La chenille|🐦 L'oiseau|🪺 Le nid|🌈 L'arc-en-ciel|☔ Le parapluie|🌦️ La giboulée|🪁 Le cerf-volant|🚲 Le vélo|🍀 Le trèfle porte-bonheur|🌳 L'arbre|🐸 La grenouille|🦔 Le hérisson|🐇 Le lapin|🐣 Le poussin|🌻 Le tournesol|🍓 La fraise|🥕 La carotte|💐 Le bouquet|🐿️ L'écureuil|☀️ Le soleil|🌿 La feuille|🪴 La plante|🎨 La peinture" },
+    { nom: "avril", theme: "Pâques", c: [["#9d4edd", "#ffe5ec"], ["#ff8fab", "#fff1b8"]], chapeaux: ["🐰", "", "👒", ""], decos: ["🥚", "🌸", "🐣", "🍫"],
+      objets: "🥚 L'œuf de Pâques|🐰 Le lapin de Pâques|🐣 Le poussin|🍫 Le chocolat|🧺 Le panier|🔔 Les cloches|🐔 La poule|🐟 Le poisson d'avril|🌷 La tulipe|🌸 La fleur|🦆 Le canard|🐑 L'agneau|🥕 La carotte|🍬 Le bonbon|🎀 Le ruban|🎨 L'œuf peint|🪺 Le nid|🌳 La chasse aux œufs|🦋 Le papillon|🌈 L'arc-en-ciel|☔ La pluie d'avril|🐝 L'abeille|🍰 Le gâteau|🥐 Le croissant|🧁 Le cupcake|🎁 La surprise|🐤 Le petit poussin|🍭 La sucette|🌞 Le soleil de Pâques|🪻 La jacinthe" },
+    { nom: "mai", theme: "Au jardin", c: [["#4f772d", "#ecf39e"], ["#90be6d", "#fefae0"]], chapeaux: ["👒", "", "🧢", ""], decos: ["🌻", "🐝", "🌿", "☀️"],
+      objets: "🌻 Le tournesol|🍓 La fraise|🥕 La carotte|🍅 La tomate|🥬 La salade|🫛 Les petits pois|🌽 Le maïs|🪴 Le pot de fleurs|💧 L'arrosoir|🧑‍🌾 Le jardinier|🐝 L'abeille|🐞 La coccinelle|🐌 L'escargot|🪱 Le ver de terre|🦋 Le papillon|🐦 Le merle|🌳 Le pommier|🍒 Les cerises|🌹 La rose|🌷 Le muguet du 1er mai|🏡 La cabane|🪺 Le nichoir|🦔 Le hérisson|🐸 La grenouille|🪷 Le nénuphar|🥒 Le concombre|🍋 Le citron|🫐 Les myrtilles|🌾 Le blé|🚜 Le tracteur|🧺 Le pique-nique" },
+    { nom: "juin", theme: "Plage", c: [["#0096c7", "#ffe8a3"], ["#00b4d8", "#fff5d6"]], chapeaux: ["🕶️", "👒", "🧢", ""], decos: ["🌊", "☀️", "🐚", "🌴"],
+      objets: "🏖️ La plage|🌊 La vague|🏄 Le surf|🐚 Le coquillage|🦀 Le crabe|🐠 Le poisson|🐬 Le dauphin|🐙 La pieuvre|🦈 Le requin|🐳 La baleine|⛱️ Le parasol|🩴 Les tongs|🕶️ Les lunettes de soleil|🍦 La glace|🍉 La pastèque|🥥 La noix de coco|🌴 Le palmier|⛵ Le voilier|🚤 Le bateau|🏝️ L'île|🪣 Le seau|🏰 Le château de sable|🤿 Le masque de plongée|🐢 La tortue|⭐ L'étoile de mer|🦞 Le homard|🪸 Le corail|🎶 La fête de la musique|🍹 Le jus de fruit|🌅 Le coucher de soleil" },
+    { nom: "juillet", theme: "Vacances", c: [["#f77f00", "#fcbf49"], ["#e63946", "#ffd6a5"]], chapeaux: ["🕶️", "🧢", "👒", ""], decos: ["☀️", "✈️", "🎆", "🌴"],
+      objets: "✈️ L'avion|🧳 La valise|🗺️ La carte|🧭 La boussole|🚗 La voiture|🚂 Le train|🚢 Le paquebot|🏕️ Le camping|🎢 Les montagnes russes|🎡 La grande roue|🎠 Le manège|🎆 Le feu d'artifice du 14 juillet|🇫🇷 Le 14 Juillet|🍦 La glace|🍧 Le sorbet|🏊 La piscine|🤽 Le water-polo|🛟 La bouée|🚴 Le Tour de France|📸 L'appareil photo|🗼 La tour Eiffel|🏰 Le château|🦒 La girafe du zoo|🐘 L'éléphant|🦁 Le lion|🌻 Le champ de tournesols|🍑 La pêche|🍉 La pastèque|🎒 Le sac à dos|🌞 Le grand soleil|📮 La carte postale" },
+    { nom: "août", theme: "Camping", c: [["#6a4c2a", "#e9d5a7"], ["#386641", "#f2e8cf"]], chapeaux: ["🧢", "👒", "", "🪖"], decos: ["🌲", "⛺", "🌙", "🔥"],
+      objets: "⛺ La tente|🔥 Le feu de camp|🍢 Les brochettes|🌭 La saucisse grillée|🍡 Les chamallows grillés|🔦 La lampe torche|🌲 La forêt|🏞️ La rivière|🎣 La pêche|🛶 Le canoë|🥾 La randonnée|🗻 La montagne|🦉 Le hibou|🦊 Le renard|🦌 Le cerf|🐿️ L'écureuil|🐻 L'ours|🦝 Le raton laveur|🌙 La lune|⭐ L'étoile filante|🌌 La voie lactée|🔭 Le télescope|🧭 La boussole|🗺️ La carte au trésor|🎸 La guitare|🪵 Le bois|🍄 Le champignon|🫐 Les myrtilles|🦗 Le grillon|🐸 La grenouille|🌄 Le petit matin" },
+    { nom: "septembre", theme: "La rentrée", c: [["#3a506b", "#b8c7da"], ["#f4a261", "#fff1d6"]], chapeaux: ["🎓", "🧢", "", "👒"], decos: ["📚", "✏️", "🍎", "🍂"],
+      objets: "🎒 Le cartable|✏️ Le crayon|🖍️ Les crayons de couleur|📐 L'équerre|📏 La règle|✂️ Les ciseaux|📚 Les livres|📓 Le cahier|🖊️ Le stylo|🧮 Le boulier|🔬 Le microscope|🧪 L'expérience|🌍 Le globe|🎨 La peinture|🎵 La musique|⚽ Le foot à la récré|🏀 Le basket|🚌 Le bus scolaire|🍎 La pomme|🥪 Le goûter|🧃 Le jus de pomme|🏫 L'école|👩‍🏫 La maîtresse|🔤 L'alphabet|🔢 Les chiffres|🧩 Le puzzle|💡 La bonne idée|📎 Le trombone|🍇 Le raisin|🍂 La feuille d'automne" },
+    { nom: "octobre", theme: "Halloween", c: [["#ff6d00", "#ffd8a8"], ["#5a189a", "#ffb703"]], chapeaux: ["🎃", "🧙", "", "🎩"], decos: ["🦇", "🕸️", "🌕", "👻"],
+      objets: "🎃 La citrouille|👻 Le fantôme|🦇 La chauve-souris|🕷️ L'araignée|🕸️ La toile|🧙 La sorcière|🧹 Le balai|🍬 Les bonbons|🍭 La sucette|🍫 Le chocolat|🐈‍⬛ Le chat noir|🦉 Le hibou|🌕 La pleine lune|🏚️ La maison hantée|💀 Le squelette rigolo|🧛 Le vampire|🧟 Le zombie|🧌 Le troll|🔮 La boule de cristal|🪄 La baguette magique|🕯️ La bougie|🍂 Les feuilles mortes|🍁 La feuille d'érable|🌰 La châtaigne|🍄 Le champignon|🍏 La pomme d'amour|🎭 Le déguisement|🗝️ La clé mystère|📜 Le grimoire|🐺 Le loup-garou|🌙 La nuit d'Halloween" },
+    { nom: "novembre", theme: "Automne", c: [["#bc6c25", "#fefae0"], ["#9c6644", "#ede0d4"]], chapeaux: ["🧢", "", "👒", "🎩"], decos: ["🍂", "🍁", "🌧️", "🍄"],
+      objets: "🍂 Les feuilles mortes|🍁 La feuille d'érable|🌰 La châtaigne|🍄 Le champignon|🦔 Le hérisson|🐿️ L'écureuil|🦊 Le renard|🦉 La chouette|🌧️ La pluie|☔ Le parapluie|🥾 Les bottes|🧥 Le manteau|🧣 L'écharpe|🍎 La pomme|🍐 La poire|🎃 Le potiron|🥧 La tarte|🍲 La soupe|☕ Le chocolat chaud|🫖 La tisane|📖 L'histoire du soir|🧶 Le tricot|🕯️ La bougie|🌫️ Le brouillard|🌬️ Le vent|🪁 Le cerf-volant|🐻 L'ours qui hiberne|🦢 Le cygne|🌳 Le grand chêne|🍇 Les vendanges" },
+    { nom: "décembre", theme: "Noël", c: [["#c1121f", "#fdf0d5"], ["#2d6a4f", "#ffe8e8"]], chapeaux: ["🎅", "", "👑", "🎩"], decos: ["❄️", "⭐", "✨", "🔔"],
+      objets: "🎄 Le sapin|🎁 Le cadeau|🦌 Le renne|🛷 Le traîneau|⛄ Le bonhomme de neige|🔔 La clochette|⭐ L'étoile du sapin|🕯️ La bougie|🧦 La chaussette|🍪 Les biscuits|🥛 Le verre de lait|🍬 Le sucre d'orge|🍫 Le calendrier de l'Avent|🎅 Le Père Noël|🤶 La Mère Noël|🧝 Le lutin|❄️ Le flocon|🏠 La cheminée|🎶 Les chants de Noël|🎀 Le ruban|🧸 L'ours en peluche|🚂 Le petit train|🪀 Le yoyo|🥁 Le tambour|🌟 La bonne étoile|🏔️ Le pôle Nord|🐻‍❄️ L'ours polaire|🐧 Le pingouin|🍰 La bûche de Noël|✉️ La lettre au Père Noël|🎆 Le réveillon" }
   ];
+  const POSES_CARTE = ["pouce", "main-levee", "coeur", "mains-hanches", "pointe-du-doigt", "pensif", "bras-croises"];
+  const nbJoursMois = (a, m) => new Date(a, m + 1, 0).getDate();
+  function carteDuJour(d = new Date()) {
+    const a = d.getFullYear(), m = d.getMonth(), j = d.getDate(), t = MOIS[m];
+    const objets = t.objets.split("|"), o = objets[(j - 1) % objets.length], k = o.indexOf(" ");
+    const [c1, c2] = t.c[j % t.c.length];
+    return { id: cleJour(d), annee: a, mois: m, jour: j, date: (j === 1 ? "1er" : j) + " " + t.nom, theme: t.theme,
+      nom: o.slice(k + 1), objet: o.slice(0, k), pose: POSES_CARTE[(j * 3 + m) % POSES_CARTE.length],
+      chapeau: t.chapeaux[(j + m) % t.chapeaux.length], deco: t.decos[j % t.decos.length], c1, c2 };
+  }
+  // toutes les cartes d'un mois (pour l'album-calendrier)
+  const cartesDuMois = (a, m) => Array.from({ length: nbJoursMois(a, m) }, (_, i) => carteDuJour(new Date(a, m, i + 1)));
+  const themeDuMois = m => MOIS[m];
   const IMG = p => `assets/mascotte/png/pose-${p}.png`;
 
   /* ---------- profils : plusieurs personnes sur le même téléphone ----------
@@ -109,14 +124,8 @@
     return j.jours[cleJour(auj)] ? serie(j, auj) : (j.jours[cleJour(veille(auj))] ? serie(j, auj) : 0) + 1;
   }
 
-  const hasard = t => t[Math.floor(Math.random() * t.length)];
-  function choisirCarte(j = lire()) {
-    const s = serieApres(j);
-    const rare = s > 0 && s % 7 === 0;
-    const lot = CARTES.filter(c => !!c.rare === rare);
-    const neuves = lot.filter(c => !j.cartes[c.id]);
-    return hasard(neuves.length ? neuves : lot);
-  }
+  // la carte gagnée aujourd'hui : celle du jour
+  const choisirCarte = () => carteDuJour(new Date());
 
   // enregistre un brossage terminé ; renvoie ce qu'il y a à fêter
   function enregistrer({ carte, microbes }) {
@@ -135,7 +144,7 @@
   /* ---------- rendu d'une carte ---------- */
   function carteEl(c, { cachee = false, compte = 0 } = {}) {
     const d = document.createElement("div");
-    d.className = "carte-beufa" + (c.rare ? " rare" : "") + (cachee ? " cachee" : "");
+    d.className = "carte-beufa" + (cachee ? " cachee" : "");
     d.style.setProperty("--c1", c.c1); d.style.setProperty("--c2", c.c2);
     const fig = document.createElement("div"); fig.className = "beufa-fig";
     const im = new Image(); im.src = IMG(c.pose); im.alt = ""; fig.appendChild(im);
@@ -146,14 +155,14 @@
       const e = document.createElement("span"); e.className = "deco"; e.textContent = c.deco; d.appendChild(e);
     }
     const n = document.createElement("div"); n.className = "carte-nom"; n.textContent = cachee ? "?" : c.nom; d.appendChild(n);
-    if (c.rare) { const r = document.createElement("span"); r.className = "carte-rare"; r.textContent = "⭐ RARE"; d.appendChild(r); }
+    if (c.date) { const r = document.createElement("span"); r.className = "carte-date"; r.textContent = c.jour; d.appendChild(r); }
     if (compte > 1) { const x = document.createElement("span"); x.className = "carte-compte"; x.textContent = "×" + compte; d.appendChild(x); }
-    d.setAttribute("role", "img"); d.setAttribute("aria-label", cachee ? "Carte pas encore gagnée" : c.nom);
+    d.setAttribute("role", "img"); d.setAttribute("aria-label", cachee ? `Carte du ${c.date} pas gagnée` : `${c.nom}, carte du ${c.date}`);
     return d;
   }
 
   window.BeufaJeu = {
-    CARTES, lire, serie, serieApres, choisirCarte, enregistrer, carteEl, cleJour, moment,
+    carteDuJour, cartesDuMois, themeDuMois, lire, serie, serieApres, choisirCarte, enregistrer, carteEl, cleJour, moment,
     profils, profilActif, choisirProfil, enregistrerProfil, supprimerProfil, estAdulte, reglerProfil
   };
 })();

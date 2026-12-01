@@ -1280,3 +1280,12 @@ body.en-brossage .scene.avec-camera #bouche .dent rect.actif { animation: none; 
 /* fin : « Recommencer » arrive seulement après les photos */
 #btn-recommencer[hidden] { display: none; }
 #btn-recommencer.apparait { animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
+
+/* cartes du jour : numéro du jour, album en calendrier par mois */
+.carte-beufa .carte-date { position: absolute; left: 5%; top: 5%; background: #fff; color: var(--encre, #12343b); font-weight: 900; font-size: 9cqw; min-width: 1.7em; text-align: center; border-radius: 999px; padding: 1% 4%; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.carte-beufa.cachee .carte-date { background: transparent; color: inherit; opacity: .6; box-shadow: none; }
+.carte-beufa.auj { outline: 3px solid #ffd166; outline-offset: 2px; }
+.album-mois-liste .album-grille { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 7px; padding-bottom: 0; }
+.album-mois-liste { width: 100%; display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; }
+.album-mois { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 4px 0; font-size: 1.1rem; }
+.album-mois b { font-size: .95rem; opacity: .85; }
