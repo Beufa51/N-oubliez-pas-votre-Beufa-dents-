@@ -369,3 +369,4 @@ Pas de publication sur le Play Store.
 - [x] Photos détourées : les mains ne deviennent plus transparentes. Les points des mains (Hand Landmarker, déjà
   chargé pour les photos) servent à remettre la paume et chaque doigt bien opaques dans le masque ; seuil du
   détourage photo un peu plus souple (0,25-0,6).
+- [x] Tampon rond « BROSSÉ ! » de fin de brossage en vert (au lieu de rouge), sur la révélation et les montages.

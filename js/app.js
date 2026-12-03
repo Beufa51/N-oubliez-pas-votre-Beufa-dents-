@@ -1697,7 +1697,7 @@
     const t = infosTampon(), k = Math.ceil(r * 2 + 24);
     const o = document.createElement("canvas"); o.width = o.height = k;
     const g = o.getContext("2d"), m = k / 2;
-    g.strokeStyle = g.fillStyle = "#e0243c";
+    g.strokeStyle = g.fillStyle = "#17a34a";
     g.lineWidth = r * .07; g.beginPath(); g.arc(m, m, r, 0, 7); g.stroke();
     g.lineWidth = r * .025; g.beginPath(); g.arc(m, m, r * .82, 0, 7); g.stroke();
     g.textAlign = "center"; g.textBaseline = "middle";
