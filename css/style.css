@@ -848,15 +848,15 @@ body::before {   /* petites étoiles fixes qui scintillent */
 
 /* tampon du jour pendant la révélation */
 .rev-tampon {
-  position: absolute; bottom: 6%; width: 30%; aspect-ratio: 1; border-radius: 50%; color: #e0243c;
-  border: 5px solid #e0243c; box-shadow: inset 0 0 0 4px rgba(255,255,255,0), inset 0 0 0 7px #e0243c;
+  position: absolute; bottom: 6%; width: 30%; aspect-ratio: 1; border-radius: 50%; color: #17a34a;
+  border: 5px solid #17a34a; box-shadow: inset 0 0 0 4px rgba(255,255,255,0), inset 0 0 0 7px #17a34a;
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.05;
   transform: rotate(-12deg); opacity: .9; container-type: inline-size; background: rgba(255,255,255,.12);
 }
 .rev-tampon[hidden] { display: none; }
 .rev-tampon.cote-droite { left: 6%; }
 .rev-tampon.cote-gauche { right: 6%; }
-.rev-tampon b { font-weight: 700; font-size: 17cqw; border-bottom: 2px solid #e0243c; padding-bottom: 2%; }
+.rev-tampon b { font-weight: 700; font-size: 17cqw; border-bottom: 2px solid #17a34a; padding-bottom: 2%; }
 .rev-tampon span { font-weight: 700; font-size: 11cqw; margin-top: 4%; }
 .rev-tampon small { font-weight: 700; font-size: 8cqw; margin-top: 3%; }
 .rev-tampon.pan { animation: pan .35s cubic-bezier(.5,0,.75,0) both; }
